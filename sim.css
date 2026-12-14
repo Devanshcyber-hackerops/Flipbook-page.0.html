@@ -1,0 +1,306 @@
+/* Styles of the race simulation, all scoped to #vk-blogger-sim. */
+
+    #vk-blogger-sim {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #0f172a;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      overflow: hidden;
+      max-width: 980px;
+      margin: 0 auto;
+      box-sizing: border-box;
+    }
+    #vk-blogger-sim *, #vk-blogger-sim *::before, #vk-blogger-sim *::after {
+      box-sizing: border-box;
+    }
+    #vk-blogger-sim .vk-header {
+      background: #0a192f;
+      color: #ffffff;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    #vk-blogger-sim .vk-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      color: #eab308;
+      margin: 0 0 4px 0;
+      letter-spacing: 0.02em;
+    }
+    #vk-blogger-sim .vk-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+    #vk-blogger-sim .vk-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+    }
+    #vk-blogger-sim .vk-hud-label {
+      font-size: 11px;
+      color: #94a3b8;
+      margin: 0;
+    }
+    #vk-blogger-sim .vk-clock {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 26px;
+      font-weight: 800;
+      color: #6ee7b7;
+      margin: 0;
+    }
+    #vk-blogger-sim .vk-leader {
+      font-size: 15px;
+      font-weight: 700;
+      color: #eab308;
+      margin: 2px 0 0 0;
+      max-width: 190px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #vk-blogger-sim .vk-toolbar {
+      background: #102542;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    #vk-blogger-sim .vk-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    #vk-blogger-sim .vk-btn {
+      appearance: none;
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1.2;
+      transition: background 0.15s ease;
+    }
+    #vk-blogger-sim .vk-btn-start { background: #059669; color: #ffffff; }
+    #vk-blogger-sim .vk-btn-start:hover { background: #047857; }
+    #vk-blogger-sim .vk-btn-pause { background: #f59e0b; color: #0a192f; }
+    #vk-blogger-sim .vk-btn-pause:hover { background: #d97706; }
+    #vk-blogger-sim .vk-btn-ghost { background: rgba(255,255,255,0.14); color: #ffffff; }
+    #vk-blogger-sim .vk-btn-ghost:hover { background: rgba(255,255,255,0.24); }
+    #vk-blogger-sim .vk-btn-music-on { background: #047857; color: #ffffff; }
+    #vk-blogger-sim .vk-select {
+      background: #0a192f;
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+    #vk-blogger-sim .vk-select:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    #vk-blogger-sim .vk-audio-alert {
+      display: none;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 12px;
+      padding: 10px 20px;
+      border-bottom: 1px solid #fcd34d;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    #vk-blogger-sim .vk-audio-alert.show { display: flex; }
+    #vk-blogger-sim .vk-winner-banner {
+      display: none;
+      background: linear-gradient(90deg, #064e3b, #0a192f, #064e3b);
+      color: #ffffff;
+      padding: 14px 20px;
+      border-bottom: 1px solid #10b981;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    #vk-blogger-sim .vk-winner-banner.show { display: flex; }
+    #vk-blogger-sim .vk-track {
+      background: #0b2a38;
+      color: #ffffff;
+    }
+    #vk-blogger-sim .vk-track-head {
+      display: grid;
+      grid-template-columns: 150px 1fr 96px;
+      background: #071d28;
+      padding: 8px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #cbd5e1;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    #vk-blogger-sim .vk-markers {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 6px;
+    }
+    #vk-blogger-sim .vk-lane {
+      display: grid;
+      grid-template-columns: 150px 1fr 96px;
+      align-items: center;
+      padding: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      background: linear-gradient(90deg, #0d3545 0%, #0a2e3d 100%);
+    }
+    #vk-blogger-sim .vk-lane:nth-child(even) {
+      background: linear-gradient(90deg, #0b2d3c 0%, #082532 100%);
+    }
+    #vk-blogger-sim .vk-lane-info {
+      padding-right: 8px;
+      min-width: 0;
+    }
+    #vk-blogger-sim .vk-lane-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #eab308;
+    }
+    #vk-blogger-sim .vk-boat-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 2px 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #vk-blogger-sim .vk-team-name {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #vk-blogger-sim .vk-water {
+      position: relative;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      margin: 0 6px;
+    }
+    #vk-blogger-sim .vk-guide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    #vk-blogger-sim .vk-guide span {
+      width: 1px;
+      height: 100%;
+      background: rgba(255,255,255,0.12);
+    }
+    #vk-blogger-sim .vk-guide span.vk-finish-line {
+      width: 3px;
+      background: #d4af37;
+    }
+    #vk-blogger-sim .vk-boat-wrap {
+      --boat-w: 114px;
+      position: relative;
+      width: var(--boat-w);
+      left: 0;
+      z-index: 2;
+      will-change: left;
+    }
+    #vk-blogger-sim .vk-telemetry {
+      text-align: right;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+      padding-left: 8px;
+    }
+    #vk-blogger-sim .vk-pct {
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0;
+    }
+    #vk-blogger-sim .vk-spd {
+      font-size: 11px;
+      color: #6ee7b7;
+      margin: 2px 0 0 0;
+    }
+    #vk-blogger-sim .vk-spm {
+      font-size: 10px;
+      color: #cbd5e1;
+      margin: 1px 0 0 0;
+    }
+    #vk-blogger-sim .vk-config {
+      padding: 18px 20px;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+    }
+    #vk-blogger-sim .vk-config-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    #vk-blogger-sim .vk-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      background: #f8fafc;
+    }
+    #vk-blogger-sim .vk-sliders {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 11px;
+    }
+    #vk-blogger-sim .vk-sliders label {
+      display: block;
+      color: #334155;
+      font-weight: 600;
+    }
+    #vk-blogger-sim .vk-sliders input[type="range"] {
+      width: 100%;
+      accent-color: #047857;
+      margin-top: 3px;
+    }
+    @keyframes vkOarMove {
+      0%, 100% { transform: rotate(-18deg); }
+      50% { transform: rotate(22deg); }
+    }
+    #vk-blogger-sim .vk-moving .vk-oar {
+      transform-box: fill-box;
+      transform-origin: center top;
+      animation: vkOarMove var(--vk-oar-dur, 1s) ease-in-out infinite;
+    }
+    @media (max-width: 640px) {
+      #vk-blogger-sim .vk-track-head,
+      #vk-blogger-sim .vk-lane {
+        grid-template-columns: 105px 1fr 74px;
+        padding: 10px;
+      }
+      #vk-blogger-sim .vk-boat-wrap { --boat-w: 84px; }
+    }
+  
+#vk-blogger-sim { width: 100%; margin: auto; height: max-content; text-align: left; }
+#vk-blogger-sim .vk-bridge { background: #0d3545; }
+#vk-blogger-sim .vk-bridge label { font-size: 12px; font-weight: 700; }

@@ -1,1 +1,226 @@
-<meta http-equiv="refresh" content="0;url=page.0.html">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Snake Boat Surfers</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sim.css">
+</head>
+<body>
+  <canvas id="game" aria-label="Snake Boat Surfers 3D game"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="stats">
+      <div class="stat big"><span>Score</span><b id="hScore">0</b><em id="hMult">×1</em></div>
+      <div class="stat"><span>Distance</span><b id="hDist">0 m</b></div>
+      <div class="stat"><span>Coins</span><b id="hCoins">0</b></div>
+      <div class="stat"><span>Speed</span><b id="hSpeed">0 km/h</b></div>
+    </div>
+    <button id="pauseBtn" class="icon-btn" aria-label="Pause">❚❚</button>
+    <div id="powers"></div>
+    <ol id="standings" class="hidden"></ol>
+    <div id="toast"></div>
+    <div id="touch">
+      <div><button data-act="left" aria-label="Move left">◀</button><button data-act="right" aria-label="Move right">▶</button></div>
+      <div><button data-act="slide" aria-label="Slide">▼</button><button data-act="jump" aria-label="Jump">▲</button></div>
+    </div>
+  </div>
+
+  <section id="menu" class="screen">
+    <div class="panel">
+      <p class="kicker">Vallam Kali · The Kerala boat race</p>
+      <h1><span>Snake Boat</span> Surfers</h1>
+      <div class="kasavu"></div>
+      <p class="tag">Row the Chundan Vallam through the backwaters.</p>
+      <button class="btn primary" id="playBtn">Play</button>
+      <button class="btn" id="raceBtn">Race Day: 4 boats</button>
+      <div class="row">
+        <button class="btn" id="helpBtn">Instructions</button>
+        <button class="btn" id="settingsBtn">Settings</button>
+      </div>
+      <p class="best">Best score: <b id="menuBest">0</b></p>
+    </div>
+  </section>
+
+  <section id="help" class="screen hidden">
+    <div class="panel">
+      <h2>How to play</h2>
+      <div class="kasavu"></div>
+      <dl>
+        <dt>← → or A D</dt><dd>Change lane</dd>
+        <dt>↑ W or Space</dt><dd>Jump over logs, barrels, rafts and weed</dd>
+        <dt>↓ or S</dt><dd>Crew ducks under low bridges</dd>
+        <dt>P or Esc</dt><dd>Pause</dd>
+        <dt>Touch</dt><dd>Swipe, or use the on-screen buttons</dd>
+      </dl>
+      <p>Steer around fishing boats, rocks and rival racing boats. They are too tall to jump.</p>
+      <ul>
+        <li><i style="background:#ff5d5d"></i><b>Magnet</b> pulls in nearby coins</li>
+        <li><i style="background:#3ee6ff"></i><b>Boost</b> speeds up and smashes through anything</li>
+        <li><i style="background:#5b8cff"></i><b>Shield</b> survives one crash</li>
+        <li><i style="background:#d36bff"></i><b>Double</b> doubles your points</li>
+      </ul>
+      <button class="btn primary back">Back</button>
+    </div>
+  </section>
+
+  <section id="settings" class="screen hidden">
+    <div class="panel">
+      <h2>Settings</h2>
+      <div class="kasavu"></div>
+      <label>Sound <input type="checkbox" id="sSound"></label>
+      <label>Background music <input type="checkbox" id="sMusic"></label>
+      <label>Graphics
+        <select id="sQuality">
+          <option value="high">High (reflections and shadows)</option>
+          <option value="medium">Medium (shadows)</option>
+          <option value="low">Low (fastest)</option>
+        </select>
+      </label>
+      <button class="btn primary back">Back</button>
+    </div>
+  </section>
+
+  <section id="pause" class="screen hidden">
+    <div class="panel">
+      <h2>Paused</h2>
+      <div class="kasavu"></div>
+      <button class="btn primary" id="resumeBtn">Resume</button>
+      <button class="btn" id="pauseSound">Sound: on</button>
+      <button class="btn" id="quitBtn">Main menu</button>
+    </div>
+  </section>
+
+  <section id="over" class="screen hidden">
+    <div class="panel">
+      <h2 id="overTitle">Capsized!</h2>
+      <div class="kasavu"></div>
+      <p class="final" id="oScore">0</p>
+      <div class="grid">
+        <div><span>Distance</span><b id="oDist">0 m</b></div>
+        <div><span>Coins</span><b id="oCoins">0</b></div>
+        <div><span>Best</span><b id="oBest">0</b></div>
+      </div>
+      <button class="btn primary" id="restartBtn">Restart</button>
+      <button class="btn" id="homeBtn">Main menu</button>
+    </div>
+  </section>
+
+  <section id="race" class="screen hidden">
+<div id="vk-blogger-sim">
+  <audio id="vk-bgm" src="assets/sounds/race-music.mp3" loop preload="auto"></audio>
+  <div class="vk-header">
+    <div>
+      <p class="vk-kicker">SIMULATION DATA · KERALA BACKWATERS</p>
+      <h2 class="vk-title">Vallam Kali Live Snake Boat Race Simulation</h2>
+    </div>
+    <div class="vk-hud">
+      <div>
+        <p class="vk-hud-label">Elapsed Time</p>
+        <p class="vk-clock" id="vk-clock">00:00.00</p>
+      </div>
+      <div>
+        <p class="vk-hud-label">Current Leader</p>
+        <p class="vk-leader" id="vk-leader">Ready at Start</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="vk-toolbar">
+    <div class="vk-btn-group">
+      <button type="button" class="vk-btn vk-btn-start" id="vk-btn-primary">Start Simulation</button>
+      <button type="button" class="vk-btn vk-btn-ghost" id="vk-btn-restart">Restart</button>
+      <button type="button" class="vk-btn vk-btn-music-on" id="vk-btn-music">Music: On</button>
+      <button type="button" class="vk-btn vk-btn-ghost" id="vk-btn-toggle-cfg">Hide Physics</button>
+    </div>
+
+    <div class="vk-btn-group">
+      <select class="vk-select" id="vk-distance" aria-label="Race Distance">
+        <option value="250">250m Sprint</option>
+        <option value="400" selected>400m Demo</option>
+        <option value="800">800m Classic</option>
+        <option value="1200">1200m Punnamada</option>
+      </select>
+
+      <select class="vk-select" id="vk-speed-scale" aria-label="Simulation Speed">
+        <option value="1">1x Real-time</option>
+        <option value="2">2x Fast</option>
+        <option value="3" selected>3x Demo</option>
+        <option value="5">5x Rapid</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="vk-toolbar vk-bridge">
+    <div class="vk-btn-group">
+      <label for="vk-my-boat">Your boat</label>
+      <select class="vk-select" id="vk-my-boat"></select>
+      <button type="button" class="vk-btn vk-btn-pause" id="vk-btn-3d">Race it in 3D ▶</button>
+    </div>
+    <button type="button" class="vk-btn vk-btn-ghost" id="vk-btn-back">← Game menu</button>
+  </div>
+
+  <div class="vk-audio-alert" id="vk-audio-alert">
+    <span>No race music file found. Choose an MP3 from your device to play it:</span>
+    <input type="file" id="vk-audio-picker" accept="audio/*" style="font-size:11px;" />
+  </div>
+
+  <div class="vk-winner-banner" id="vk-winner-banner">
+    <div>
+      <div style="font-size:11px;font-weight:700;color:#eab308;">SIMULATION DATA · RACE COMPLETE</div>
+      <div style="font-size:18px;font-weight:800;margin-top:2px;" id="vk-win-name">Winner: --</div>
+    </div>
+    <div style="font-family:ui-monospace,monospace;font-size:14px;font-weight:700;color:#6ee7b7;" id="vk-win-time">00:00.00</div>
+  </div>
+
+  <div class="vk-track">
+    <div class="vk-track-head">
+      <div>LANE / BOAT</div>
+      <div class="vk-markers">
+        <span>0%</span>
+        <span>25%</span>
+        <span>50%</span>
+        <span>75%</span>
+        <span style="color:#eab308;font-weight:700;">FINISH</span>
+      </div>
+      <div style="text-align:right;">PROGRESS</div>
+    </div>
+    <div id="vk-lanes-container"></div>
+  </div>
+
+  <div class="vk-config" id="vk-config-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <strong style="font-size:14px;color:#0a192f;">Per-Boat Physics Parameters (Non-Uniform Speeds)</strong>
+      <span style="font-size:11px;color:#64748b;">Adjust speed, stroke rate, coordination &amp; wave variation</span>
+    </div>
+    <div class="vk-config-grid" id="vk-config-grid"></div>
+  </div>
+</div>
+  </section>
+
+  <section id="result" class="screen hidden">
+    <div class="panel">
+      <h2 id="rTitle">Race complete</h2>
+      <div class="kasavu"></div>
+      <ol id="rList"></ol>
+      <button class="btn primary" id="rAgain">Race again</button>
+      <button class="btn" id="rSim">Race Day screen</button>
+      <button class="btn" id="rHome">Main menu</button>
+    </div>
+  </section>
+
+  <div id="notice" class="hidden"></div>
+  <script>
+    // ES modules are blocked on file:// pages, so explain instead of showing a blank screen.
+    if (location.protocol === 'file:') {
+      var n = document.getElementById('notice');
+      n.textContent = 'Please run this game through a local server (see README.md). Opening index.html directly will not work.';
+      n.classList.remove('hidden');
+    }
+  </script>
+  <script src="sim.js"></script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
